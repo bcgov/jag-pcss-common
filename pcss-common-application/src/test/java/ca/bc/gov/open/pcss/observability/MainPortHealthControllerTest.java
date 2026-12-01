@@ -6,8 +6,9 @@ import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.actuate.health.Health;
-import org.springframework.boot.actuate.health.HealthEndpoint;
+import org.springframework.boot.health.actuate.endpoint.HealthEndpoint;
+import org.springframework.boot.health.actuate.endpoint.IndicatedHealthDescriptor;
+import org.springframework.boot.health.contributor.Status;
 import org.springframework.http.HttpStatus;
 
 class MainPortHealthControllerTest {
@@ -22,7 +23,9 @@ class MainPortHealthControllerTest {
     @Test
     void returnsOkForUpHealth() {
         HealthEndpoint healthEndpoint = mock(HealthEndpoint.class);
-        when(healthEndpoint.health()).thenReturn(Health.up().build());
+        IndicatedHealthDescriptor health = mock(IndicatedHealthDescriptor.class);
+        when(health.getStatus()).thenReturn(Status.UP);
+        when(healthEndpoint.health()).thenReturn(health);
 
         var response = new MainPortHealthController(Optional.of(healthEndpoint)).health();
 
@@ -33,7 +36,9 @@ class MainPortHealthControllerTest {
     @Test
     void returnsServiceUnavailableForNonUpHealth() {
         HealthEndpoint healthEndpoint = mock(HealthEndpoint.class);
-        when(healthEndpoint.health()).thenReturn(Health.down().build());
+        IndicatedHealthDescriptor health = mock(IndicatedHealthDescriptor.class);
+        when(health.getStatus()).thenReturn(Status.DOWN);
+        when(healthEndpoint.health()).thenReturn(health);
 
         var response = new MainPortHealthController(Optional.of(healthEndpoint)).health();
 

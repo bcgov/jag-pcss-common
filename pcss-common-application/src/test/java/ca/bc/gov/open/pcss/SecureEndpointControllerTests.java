@@ -8,8 +8,7 @@ import ca.bc.gov.open.wsdl.pcss.secure.three.*;
 import ca.bc.gov.open.wsdl.pcss.secure.two.*;
 import ca.bc.gov.open.wsdl.pcss.secure.two.GetCourtCalendarDetailByDaySecureRequest;
 import ca.bc.gov.open.wsdl.pcss.secure.two.GetFileSearchRequest;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import java.net.URI;
 import java.time.Instant;
 import java.util.Collections;
@@ -42,7 +41,7 @@ public class SecureEndpointControllerTests {
     }
 
     @Test
-    public void getFileSecureTest() throws JsonProcessingException {
+    public void getFileSecureTest() {
 
         var req = new GetFileSearchSecure();
         var one = new GetFileSearchRequest();
@@ -136,7 +135,7 @@ public class SecureEndpointControllerTests {
     }
 
     @Test
-    public void getCodesValuesSecureTest() throws JsonProcessingException {
+    public void getCodesValuesSecureTest() {
         var req = new GetCodeValuesSecure();
         var one = new GetCodeValuesSecureRequest();
         var two = new GetGetCodeValueSecureRequest();
@@ -191,7 +190,7 @@ public class SecureEndpointControllerTests {
     }
 
     @Test
-    public void getCourtCalendarDetailByDaySecureTest() throws JsonProcessingException {
+    public void getCourtCalendarDetailByDaySecureTest() {
         var req = new GetCourtCalendarDetailByDaySecure();
         var one = new GetCourtCalendarDetailByDaySecureRequest();
         var two =

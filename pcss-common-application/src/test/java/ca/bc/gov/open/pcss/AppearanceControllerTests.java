@@ -8,8 +8,7 @@ import ca.bc.gov.open.wsdl.pcss.one.Detail2;
 import ca.bc.gov.open.wsdl.pcss.three.CourtDivisionType;
 import ca.bc.gov.open.wsdl.pcss.three.OperationModeSchdType;
 import ca.bc.gov.open.wsdl.pcss.two.*;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import java.time.Instant;
 import java.util.Collections;
 
@@ -42,7 +41,7 @@ public class AppearanceControllerTests {
     }
 
     @Test
-    public void setAppearanceUpdateTest() throws JsonProcessingException {
+    public void setAppearanceUpdateTest() {
         var req = new SetAppearanceUpdate();
         var one = new SetAppearanceUpdateRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.SetAppearanceUpdateRequest();
@@ -86,7 +85,7 @@ public class AppearanceControllerTests {
     }
 
     @Test
-    public void setAppearanceMoveTest() throws JsonProcessingException {
+    public void setAppearanceMoveTest() {
         var req = new SetAppearanceMove();
         var one = new SetAppearanceMoveRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.SetAppearanceMoveRequest();
@@ -125,7 +124,7 @@ public class AppearanceControllerTests {
     }
 
     @Test
-    public void setAppearanceStatusTest() throws JsonProcessingException {
+    public void setAppearanceStatusTest() {
         var req = new SetAppearanceStatus();
         var one = new SetAppearanceStatusRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.SetAppearanceStatusRequest();

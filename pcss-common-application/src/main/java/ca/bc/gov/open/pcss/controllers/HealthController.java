@@ -8,8 +8,7 @@ import ca.bc.gov.open.wsdl.pcss.two.GetHealth;
 import ca.bc.gov.open.wsdl.pcss.two.GetHealthResponse;
 import ca.bc.gov.open.wsdl.pcss.two.GetPing;
 import ca.bc.gov.open.wsdl.pcss.two.GetPingResponse;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -41,9 +40,8 @@ public class HealthController {
 
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "getHealth")
     @ResponsePayload
-    public GetHealthResponse getHealth(@RequestPayload GetHealth empty)
-            throws JsonProcessingException {
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "health");
+    public GetHealthResponse getHealth(@RequestPayload GetHealth empty) {
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "health");
 
         try {
             HttpEntity<GetHealthResponse> resp =
@@ -70,8 +68,8 @@ public class HealthController {
 
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "getPing")
     @ResponsePayload
-    public GetPingResponse getPing(@RequestPayload GetPing empty) throws JsonProcessingException {
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "ping");
+    public GetPingResponse getPing(@RequestPayload GetPing empty) {
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "ping");
         try {
             HttpEntity<GetPingResponse> resp =
                     restTemplate.exchange(

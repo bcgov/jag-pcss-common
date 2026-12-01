@@ -11,8 +11,7 @@ import ca.bc.gov.open.wsdl.pcss.two.GetFileSearchRequest;
 import ca.bc.gov.open.wsdl.pcss.two.GetReservedJudgmentRequest;
 import ca.bc.gov.open.wsdl.pcss.two.SetCourtCalendarRequest;
 import ca.bc.gov.open.wsdl.pcss.two.SetCourtListMoveRequest;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import java.time.Instant;
 import java.util.Collections;
 
@@ -45,7 +44,7 @@ public class CourtControllerTests {
     }
 
     @Test
-    public void setCourtListMoveTest() throws JsonProcessingException {
+    public void setCourtListMoveTest() {
         var req = new SetCourtListMove();
         var one = new SetCourtListMoveRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.SetCourtListMoveRequest();
@@ -86,7 +85,7 @@ public class CourtControllerTests {
     }
 
     @Test
-    public void getCourtCalendarDetailByDayTest() throws JsonProcessingException {
+    public void getCourtCalendarDetailByDayTest() {
         var req = new GetCourtCalendarDetailByDay();
         var one = new GetCourtCalendarDetailByDayRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.GetCourtCalendarDetailByDayRequest();
@@ -165,7 +164,7 @@ public class CourtControllerTests {
     }
 
     @Test
-    public void setCourtCalendarTest() throws JsonProcessingException {
+    public void setCourtCalendarTest() {
         var req = new SetCourtCalendar();
         var one = new SetCourtCalendarRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.SetCourtCalendarRequest();
@@ -209,7 +208,7 @@ public class CourtControllerTests {
     }
 
     @Test
-    public void getReservedJudgmentTest() throws JsonProcessingException {
+    public void getReservedJudgmentTest() {
         var req = new GetReservedJudgment();
         var one = new GetReservedJudgmentRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.GetReservedJudgmentRequest();
@@ -255,7 +254,7 @@ public class CourtControllerTests {
     }
 
     @Test
-    public void getFileSearchTest() throws JsonProcessingException {
+    public void getFileSearchTest() {
         var req = new GetFileSearch();
         var one = new GetFileSearchRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.GetFileSearchRequest();
