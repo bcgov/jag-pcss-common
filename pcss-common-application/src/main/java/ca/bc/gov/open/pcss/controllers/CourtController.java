@@ -9,8 +9,7 @@ import ca.bc.gov.open.wsdl.pcss.one.GetCourtCalendarDetailByDayRequest;
 import ca.bc.gov.open.wsdl.pcss.one.GetCourtCalendarDetailByDayResponse;
 import ca.bc.gov.open.wsdl.pcss.one.SetCourtListMoveRequest;
 import ca.bc.gov.open.wsdl.pcss.two.*;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -42,8 +41,7 @@ public class CourtController {
 
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "setCourtListMove")
     @ResponsePayload
-    public SetCourtListMoveResponse setCourtListMove(@RequestPayload SetCourtListMove search)
-            throws JsonProcessingException {
+    public SetCourtListMoveResponse setCourtListMove(@RequestPayload SetCourtListMove search) {
 
         var inner =
                 search.getSetCourtListMoveRequest() != null
@@ -52,7 +50,7 @@ public class CourtController {
                         ? search.getSetCourtListMoveRequest().getSetCourtListMoveRequest()
                         : new SetCourtListMoveRequest();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "courtlist/move");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "courtlist/move");
         HttpEntity<SetCourtListMoveRequest> body = new HttpEntity<>(inner, new HttpHeaders());
 
         try {
@@ -86,8 +84,7 @@ public class CourtController {
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "getCourtCalendarDetailByDay")
     @ResponsePayload
     public ca.bc.gov.open.wsdl.pcss.two.GetCourtCalendarDetailByDayResponse
-            getCourtCalendarDetailByDay(@RequestPayload GetCourtCalendarDetailByDay search)
-                    throws JsonProcessingException {
+            getCourtCalendarDetailByDay(@RequestPayload GetCourtCalendarDetailByDay search) {
         var inner =
                 search.getGetCourtCalendarDetailByDayRequest() != null
                                 && search.getGetCourtCalendarDetailByDayRequest()
@@ -98,7 +95,7 @@ public class CourtController {
                         : new GetCourtCalendarDetailByDayRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "calendar-detail")
+                UriComponentsBuilder.fromUriString(host + "calendar-detail")
                         .queryParam("requestAgencyId", inner.getRequestAgencyIdentifierId())
                         .queryParam("requestPartId", inner.getRequestPartId())
                         .queryParam("requestDtm", InstantSerializer.convert(inner.getRequestDtm()))
@@ -139,8 +136,7 @@ public class CourtController {
 
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "setCourtCalendar")
     @ResponsePayload
-    public SetCourtCalendarResponse setCourtCalendar(@RequestPayload SetCourtCalendar search)
-            throws JsonProcessingException {
+    public SetCourtCalendarResponse setCourtCalendar(@RequestPayload SetCourtCalendar search) {
         var inner =
                 search.getSetCourtCalendarRequest() != null
                                 && search.getSetCourtCalendarRequest().getSetCourtCalendarRequest()
@@ -148,7 +144,7 @@ public class CourtController {
                         ? search.getSetCourtCalendarRequest().getSetCourtCalendarRequest()
                         : new ca.bc.gov.open.wsdl.pcss.one.SetCourtCalendarRequest();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "calendar");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "calendar");
         HttpEntity<ca.bc.gov.open.wsdl.pcss.one.SetCourtCalendarRequest> body =
                 new HttpEntity<>(inner, new HttpHeaders());
 
@@ -183,7 +179,7 @@ public class CourtController {
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "getReservedJudgment")
     @ResponsePayload
     public GetReservedJudgmentResponse getReservedJudgment(
-            @RequestPayload GetReservedJudgment search) throws JsonProcessingException {
+            @RequestPayload GetReservedJudgment search) {
         var inner =
                 search.getGetReservedJudgmentRequest() != null
                                 && search.getGetReservedJudgmentRequest()
@@ -193,7 +189,7 @@ public class CourtController {
                         : new ca.bc.gov.open.wsdl.pcss.one.GetReservedJudgmentRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "reserved-judgement")
+                UriComponentsBuilder.fromUriString(host + "reserved-judgement")
                         .queryParam("requestDt", inner.getRequestDtm())
                         .queryParam("requestAgencyId", inner.getRequestAgencyIdentifierId())
                         .queryParam("requestPartId", inner.getRequestPartId());
@@ -228,8 +224,7 @@ public class CourtController {
 
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "getFileSearch")
     @ResponsePayload
-    public GetFileSearchResponse getFileSearch(@RequestPayload GetFileSearch search)
-            throws JsonProcessingException {
+    public GetFileSearchResponse getFileSearch(@RequestPayload GetFileSearch search) {
         var inner =
                 search.getGetFileSearchRequest() != null
                                 && search.getGetFileSearchRequest().getGetFileSearchRequest()
@@ -237,7 +232,7 @@ public class CourtController {
                         ? search.getGetFileSearchRequest().getGetFileSearchRequest()
                         : new ca.bc.gov.open.wsdl.pcss.one.GetFileSearchRequest();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "file-search");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "file-search");
 
         var body = new HttpEntity<>(inner, new HttpHeaders());
         try {

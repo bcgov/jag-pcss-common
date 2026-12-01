@@ -9,8 +9,7 @@ import ca.bc.gov.open.wsdl.pcss.one.GetOperationReportLovRequest;
 import ca.bc.gov.open.wsdl.pcss.one.GetOperationReportRequest;
 import ca.bc.gov.open.wsdl.pcss.report.two.*;
 import ca.bc.gov.open.wsdl.pcss.two.*;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
@@ -67,7 +66,7 @@ public class ReportController {
             localPart = "getJustinAdobeReport")
     @ResponsePayload
     public GetJustinAdobeReportResponse getJustinAdobeReport(
-            @RequestPayload GetJustinAdobeReport search) throws JsonProcessingException {
+            @RequestPayload GetJustinAdobeReport search) {
 
         var inner =
                 search.getGetJustinAdobeReportRequest() != null
@@ -106,7 +105,7 @@ public class ReportController {
         inner.setParam14("N");
         inner.setParam15("N");
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(ordsHost + "adobe-report");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(ordsHost + "adobe-report");
 
         var body = new HttpEntity<>(inner, new HttpHeaders());
         try {
@@ -163,7 +162,7 @@ public class ReportController {
     @ResponsePayload
     public ca.bc.gov.open.wsdl.pcss.report.five.GetJustinReportResponse getJustinReportNameSpaceTwo(
             @RequestPayload ca.bc.gov.open.wsdl.pcss.report.five.GetJustinReport search)
-            throws JsonProcessingException, BadRequestException {
+            throws BadRequestException {
         //    This is not great
         GetJustinReport tmp =
                 objectMapper.readValue(
@@ -180,12 +179,12 @@ public class ReportController {
     @ResponsePayload
     public GetJustinReportResponse getJustinReportNameSpaceOne(
             @RequestPayload GetJustinReport search)
-            throws JsonProcessingException, BadRequestException {
+            throws BadRequestException {
         return getJustinReportResponse(search);
     }
 
     private GetJustinReportResponse getJustinReportResponse(GetJustinReport search)
-            throws BadRequestException, JsonProcessingException {
+            throws BadRequestException {
 
         var inner =
                 search.getGetJustinReportRequest() != null
@@ -198,7 +197,7 @@ public class ReportController {
             throw new BadRequestException();
         }
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(oracleHost);
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(oracleHost);
 
         builder.queryParam("cmdKey", "pcss_" + inner.getReportName().toLowerCase());
         builder.queryParam("server", oracleServerName);
@@ -243,8 +242,7 @@ public class ReportController {
 
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "getOperationReport")
     @ResponsePayload
-    public GetOperationReportResponse getOperationReport(@RequestPayload GetOperationReport search)
-            throws JsonProcessingException {
+    public GetOperationReportResponse getOperationReport(@RequestPayload GetOperationReport search) {
         var inner =
                 search.getGetOperationReportRequest() != null
                                 && search.getGetOperationReportRequest()
@@ -254,7 +252,7 @@ public class ReportController {
                         : new GetOperationReportRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(ordsHost + "operation-report")
+                UriComponentsBuilder.fromUriString(ordsHost + "operation-report")
                         .queryParam("requestAgencyId", inner.getRequestAgencyIdentifierId())
                         .queryParam("requestPartId", inner.getRequestPartId())
                         .queryParam("requestDtm", inner.getRequestDtm());
@@ -290,7 +288,7 @@ public class ReportController {
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "getOperationReportLov")
     @ResponsePayload
     public GetOperationReportLovResponse getOperationReportLov(
-            @RequestPayload GetOperationReportLov search) throws JsonProcessingException {
+            @RequestPayload GetOperationReportLov search) {
 
         var inner =
                 search.getGetOperationReportLovRequest() != null
@@ -301,7 +299,7 @@ public class ReportController {
                         : new GetOperationReportLovRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(ordsHost + "operation-report-lov");
+                UriComponentsBuilder.fromUriString(ordsHost + "operation-report-lov");
 
         var body = new HttpEntity<>(inner, new HttpHeaders());
 

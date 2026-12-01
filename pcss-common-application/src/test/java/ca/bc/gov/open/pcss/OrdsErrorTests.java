@@ -13,8 +13,7 @@ import ca.bc.gov.open.wsdl.pcss.secure.two.GetCodeValuesSecure;
 import ca.bc.gov.open.wsdl.pcss.secure.two.GetCourtCalendarDetailByDaySecure;
 import ca.bc.gov.open.wsdl.pcss.secure.two.GetFileSearchSecure;
 import ca.bc.gov.open.wsdl.pcss.two.*;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import java.net.URI;
 import java.util.Map;
 
@@ -26,8 +25,7 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;
@@ -65,7 +63,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testHealthPingOrdsFail() throws JsonProcessingException {
+    public void testHealthPingOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -81,7 +79,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testHealthHealthOrdsFail() throws JsonProcessingException {
+    public void testHealthHealthOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -97,7 +95,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testsetAppearanceUpdateOrdsFail() throws JsonProcessingException {
+    public void testsetAppearanceUpdateOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -113,7 +111,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testSetAppearanceMoveOrdsFail() throws JsonProcessingException {
+    public void testSetAppearanceMoveOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -129,7 +127,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testSetAppearanceStatusOrdsFail() throws JsonProcessingException {
+    public void testSetAppearanceStatusOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -145,7 +143,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testSetCourtListMoveOrdsFail() throws JsonProcessingException {
+    public void testSetCourtListMoveOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -161,7 +159,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetCourtCalendarDetailByDayOrdsFail() throws JsonProcessingException {
+    public void testGetCourtCalendarDetailByDayOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -177,7 +175,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testSetCourtCalendarOrdsFail() throws JsonProcessingException {
+    public void testSetCourtCalendarOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -193,7 +191,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetReservedJudgmentOrdsFail() throws JsonProcessingException {
+    public void testGetReservedJudgmentOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -209,7 +207,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetFileSearchOrdsFail() throws JsonProcessingException {
+    public void testGetFileSearchOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -225,7 +223,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetJustinAdobeReportOrdsFail() throws JsonProcessingException {
+    public void testGetJustinAdobeReportOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -241,7 +239,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetJustinReportOrdsFail() throws JsonProcessingException {
+    public void testGetJustinReportOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -257,7 +255,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetOperationReportOrdsFail() throws JsonProcessingException {
+    public void testGetOperationReportOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -273,7 +271,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetOperationReportLovOrdsFail() throws JsonProcessingException {
+    public void testGetOperationReportLovOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -289,7 +287,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetResourceAvailabilityOrdsFail() throws JsonProcessingException {
+    public void testGetResourceAvailabilityOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -305,7 +303,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testSetResourceBookingOrdsFail() throws JsonProcessingException {
+    public void testSetResourceBookingOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -321,7 +319,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testSetResourceCancelOrdsFail() throws JsonProcessingException {
+    public void testSetResourceCancelOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -337,7 +335,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetCodeValuesOrdsFail() throws JsonProcessingException {
+    public void testGetCodeValuesOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -353,7 +351,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testSetSyncCompleteOrdsFail() throws JsonProcessingException {
+    public void testSetSyncCompleteOrdsFail() {
           // Set up to mock ords response
         setUpRestTemplate();
 
@@ -369,7 +367,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetUserLoginOrdsFail() throws JsonProcessingException {
+    public void testGetUserLoginOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -385,7 +383,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetFileSearchSecureOrdsFail() throws JsonProcessingException {
+    public void testGetFileSearchSecureOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -401,7 +399,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetCodeValuesSecureOrdsFail() throws JsonProcessingException {
+    public void testGetCodeValuesSecureOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 
@@ -417,7 +415,7 @@ public class OrdsErrorTests {
     }
 
     @Test
-    public void testGetCourtCalendarDetailByDaySecureOrdsFail() throws JsonProcessingException {
+    public void testGetCourtCalendarDetailByDaySecureOrdsFail() {
         // Set up to mock ords response
         setUpRestTemplate();
 

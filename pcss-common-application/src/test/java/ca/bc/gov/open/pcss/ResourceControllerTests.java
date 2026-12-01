@@ -9,8 +9,7 @@ import ca.bc.gov.open.wsdl.pcss.one.CodeValue2;
 import ca.bc.gov.open.wsdl.pcss.one.JustinCodeValues;
 import ca.bc.gov.open.wsdl.pcss.three.*;
 import ca.bc.gov.open.wsdl.pcss.two.*;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import java.net.URI;
 import java.time.Instant;
 import java.util.Collections;
@@ -43,7 +42,7 @@ public class ResourceControllerTests {
     }
 
     @Test
-    public void getResourceAvailabilityTest() throws JsonProcessingException {
+    public void getResourceAvailabilityTest() {
         var req = new GetResourceAvailability();
         var one = new GetResourceAvailabilityRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.GetResourceAvailabilityRequest();
@@ -133,7 +132,7 @@ public class ResourceControllerTests {
     }
 
     @Test
-    public void setResourceBookingTest() throws JsonProcessingException {
+    public void setResourceBookingTest() {
         var req = new SetResourceBooking();
         var one = new SetResourceBookingRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.SetResourceBookingRequest();
@@ -180,7 +179,7 @@ public class ResourceControllerTests {
     }
 
     @Test
-    public void setResourceCancelTest() throws JsonProcessingException {
+    public void setResourceCancelTest() {
         var req = new SetResourceCancel();
         var one = new SetResourceCancelRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.SetResourceCancelRequest();
@@ -216,7 +215,7 @@ public class ResourceControllerTests {
     }
 
     @Test
-    public void getCodeValuesTest() throws JsonProcessingException {
+    public void getCodeValuesTest() {
         var req = new GetCodeValues();
         var one = new GetCodeValuesRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.GetCodeValuesRequest();
@@ -270,7 +269,7 @@ public class ResourceControllerTests {
     }
 
     @Test
-    public void setSyncCompleteTest() throws JsonProcessingException {
+    public void setSyncCompleteTest() {
         var req = new SetSyncComplete();
         var one = new SetSyncCompleteRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.SetSyncCompleteRequest();
@@ -307,7 +306,7 @@ public class ResourceControllerTests {
     }
 
     @Test
-    public void getUserLoginTest() throws JsonProcessingException {
+    public void getUserLoginTest() {
         var req = new GetUserLogin();
         var one = new GetUserLoginRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.GetUserLoginRequest();

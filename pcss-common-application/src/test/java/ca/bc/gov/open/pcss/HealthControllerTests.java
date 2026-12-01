@@ -7,8 +7,7 @@ import ca.bc.gov.open.wsdl.pcss.two.GetHealth;
 import ca.bc.gov.open.wsdl.pcss.two.GetHealthResponse;
 import ca.bc.gov.open.wsdl.pcss.two.GetPing;
 import ca.bc.gov.open.wsdl.pcss.two.GetPingResponse;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -37,7 +36,7 @@ public class HealthControllerTests {
     }
 
     @Test
-    public void getPingTest() throws JsonProcessingException {
+    public void getPingTest() {
         var get = new GetPing();
 
         var out = new GetPingResponse();
@@ -58,7 +57,7 @@ public class HealthControllerTests {
     }
 
     @Test
-    public void getHealthTest() throws JsonProcessingException {
+    public void getHealthTest() {
         var get = new GetHealth();
 
         var out = new GetHealthResponse();

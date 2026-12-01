@@ -15,17 +15,18 @@ import ca.bc.gov.open.wsdl.pcss.two.GetOperationReport;
 import ca.bc.gov.open.wsdl.pcss.two.GetOperationReportLov;
 import ca.bc.gov.open.wsdl.pcss.two.GetOperationReportLovRequest;
 import ca.bc.gov.open.wsdl.pcss.two.GetOperationReportRequest;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.Mockito;
+import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.core.ParameterizedTypeReference;
@@ -43,8 +44,15 @@ public class ReportsControllerTests {
     @Mock private RestTemplate restTemplateOracle;
     @Mock private RestTemplate restTemplate = new RestTemplate();
 
+    // Spring Boot 4 removed MockitoTestExecutionListener, which used to initialise @Mock fields
+    // in @SpringBootTest classes, so do it explicitly.
+    @BeforeEach
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
+    }
+
     @Test
-    public void getOperationReportTest() throws JsonProcessingException {
+    public void getOperationReportTest() {
         var req = new GetOperationReport();
         var one = new GetOperationReportRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.GetOperationReportRequest();
@@ -98,7 +106,7 @@ public class ReportsControllerTests {
     }
 
     @Test
-    public void getOperationReportLovTest() throws JsonProcessingException {
+    public void getOperationReportLovTest() {
         var req = new GetOperationReportLov();
         var one = new GetOperationReportLovRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.one.GetOperationReportLovRequest();
@@ -144,7 +152,7 @@ public class ReportsControllerTests {
     }
 
     @Test
-    public void getJustinReportTestOne() throws JsonProcessingException, BadRequestException {
+    public void getJustinReportTestOne() throws BadRequestException {
         var req = new GetJustinReport();
         var one = new GetJustinReportRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.report.one.GetJustinReportRequest();
@@ -187,7 +195,7 @@ public class ReportsControllerTests {
     }
 
     @Test
-    public void getJustinReportTestTwo() throws JsonProcessingException, BadRequestException {
+    public void getJustinReportTestTwo() throws BadRequestException {
         var req = new ca.bc.gov.open.wsdl.pcss.report.five.GetJustinReport();
         var one = new ca.bc.gov.open.wsdl.pcss.report.five.GetJustinReportRequest();
         var two = new ca.bc.gov.open.wsdl.pcss.report.one.GetJustinReportRequest();
@@ -230,7 +238,7 @@ public class ReportsControllerTests {
     }
 
     @Test
-    public void getJustinAdobeReportTest() throws JsonProcessingException {
+    public void getJustinAdobeReportTest() {
         var req = new GetJustinAdobeReport();
 
         //    Create the 15 parameters

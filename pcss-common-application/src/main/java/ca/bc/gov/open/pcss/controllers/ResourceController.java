@@ -7,8 +7,7 @@ import ca.bc.gov.open.pcss.models.RequestSuccessLog;
 import ca.bc.gov.open.pcss.models.serializers.InstantSerializer;
 import ca.bc.gov.open.wsdl.pcss.one.GetResourceAvailabilityRequest;
 import ca.bc.gov.open.wsdl.pcss.two.*;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,7 +41,7 @@ public class ResourceController {
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "getResourceAvailability")
     @ResponsePayload
     public GetResourceAvailabilityResponse getResourceAvailability(
-            @RequestPayload GetResourceAvailability search) throws JsonProcessingException {
+            @RequestPayload GetResourceAvailability search) {
 
         var inner =
                 search.getGetResourceAvailabilityRequest() != null
@@ -54,7 +53,7 @@ public class ResourceController {
                         : new GetResourceAvailabilityRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "resource")
+                UriComponentsBuilder.fromUriString(host + "resource")
                         .queryParam("requestAgencyId", inner.getRequestAgencyIdentifierId())
                         .queryParam("requestPartId", inner.getRequestPartId())
                         .queryParam("requestDtm", inner.getRequestDtm())
@@ -99,8 +98,7 @@ public class ResourceController {
 
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "setResourceBooking")
     @ResponsePayload
-    public SetResourceBookingResponse setResourceBooking(@RequestPayload SetResourceBooking search)
-            throws JsonProcessingException {
+    public SetResourceBookingResponse setResourceBooking(@RequestPayload SetResourceBooking search) {
 
         var inner =
                 search.getSetResourceBookingRequest() != null
@@ -110,7 +108,7 @@ public class ResourceController {
                         ? search.getSetResourceBookingRequest().getSetResourceBookingRequest()
                         : new ca.bc.gov.open.wsdl.pcss.one.SetResourceBookingRequest();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "resource");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "resource");
 
         var body = new HttpEntity<>(inner, new HttpHeaders());
 
@@ -144,8 +142,7 @@ public class ResourceController {
 
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "setResourceCancel")
     @ResponsePayload
-    public SetResourceCancelResponse setResourceCancel(@RequestPayload SetResourceCancel search)
-            throws JsonProcessingException {
+    public SetResourceCancelResponse setResourceCancel(@RequestPayload SetResourceCancel search) {
 
         var inner =
                 search.getSetResourceCancelRequest() != null
@@ -155,7 +152,7 @@ public class ResourceController {
                         ? search.getSetResourceCancelRequest().getSetResourceCancelRequest()
                         : new ca.bc.gov.open.wsdl.pcss.one.SetResourceCancelRequest();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "/resource/cancel");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "/resource/cancel");
 
         var body = new HttpEntity<>(inner, new HttpHeaders());
 
@@ -189,8 +186,7 @@ public class ResourceController {
 
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "getCodeValues")
     @ResponsePayload
-    public GetCodeValuesResponse getCodeValues(@RequestPayload @Valid GetCodeValues search)
-            throws JsonProcessingException {
+    public GetCodeValuesResponse getCodeValues(@RequestPayload @Valid GetCodeValues search) {
 
         var inner =
                 search.getGetCodeValuesRequest() != null
@@ -200,7 +196,7 @@ public class ResourceController {
                         : new ca.bc.gov.open.wsdl.pcss.one.GetCodeValuesRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "code-values")
+                UriComponentsBuilder.fromUriString(host + "code-values")
                         .queryParam("requestAgencyId", inner.getRequestAgencyIdentifierId())
                         .queryParam("requestPartId", inner.getRequestPartId())
                         .queryParam("requestDtm", InstantSerializer.convert(inner.getRequestDtm()))
@@ -238,8 +234,7 @@ public class ResourceController {
 
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "setSyncComplete")
     @ResponsePayload
-    public SetSyncCompleteResponse setSyncComplete(@RequestPayload SetSyncComplete search)
-            throws JsonProcessingException {
+    public SetSyncCompleteResponse setSyncComplete(@RequestPayload SetSyncComplete search) {
 
         var inner =
                 search.getSetSyncCompleteRequest() != null
@@ -248,7 +243,7 @@ public class ResourceController {
                         ? search.getSetSyncCompleteRequest().getSetSyncCompleteRequest()
                         : new ca.bc.gov.open.wsdl.pcss.one.SetSyncCompleteRequest();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "sync-complete");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "sync-complete");
 
         var body = new HttpEntity<>(inner, new HttpHeaders());
 
@@ -282,8 +277,7 @@ public class ResourceController {
 
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "getUserLogin")
     @ResponsePayload
-    public GetUserLoginResponse getUserLogin(@RequestPayload GetUserLogin search)
-            throws JsonProcessingException {
+    public GetUserLoginResponse getUserLogin(@RequestPayload GetUserLogin search) {
         var inner =
                 search.getGetUserLoginRequest() != null
                                 && search.getGetUserLoginRequest().getGetUserLoginRequest() != null
@@ -291,7 +285,7 @@ public class ResourceController {
                         : new ca.bc.gov.open.wsdl.pcss.one.GetUserLoginRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "login")
+                UriComponentsBuilder.fromUriString(host + "login")
                         .queryParam("requestDtm", inner.getRequestDtm())
                         .queryParam("domainNm", inner.getDomainNm())
                         .queryParam("domainUserGuid", inner.getDomainUserGuid())

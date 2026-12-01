@@ -5,8 +5,7 @@ import ca.bc.gov.open.pcss.exceptions.ORDSException;
 import ca.bc.gov.open.pcss.models.OrdsErrorLog;
 import ca.bc.gov.open.pcss.models.RequestSuccessLog;
 import ca.bc.gov.open.wsdl.pcss.two.*;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -39,7 +38,7 @@ public class AppearanceController {
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "setAppearanceUpdate")
     @ResponsePayload
     public SetAppearanceUpdateResponse setAppearanceUpdate(
-            @RequestPayload SetAppearanceUpdate search) throws JsonProcessingException {
+            @RequestPayload SetAppearanceUpdate search) {
         var inner =
                 search.getSetAppearanceUpdateRequest() != null
                                 && search.getSetAppearanceUpdateRequest()
@@ -48,7 +47,7 @@ public class AppearanceController {
                         ? search.getSetAppearanceUpdateRequest().getSetAppearanceUpdateRequest()
                         : new ca.bc.gov.open.wsdl.pcss.one.SetAppearanceUpdateRequest();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "appearance");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "appearance");
 
         HttpEntity<ca.bc.gov.open.wsdl.pcss.one.SetAppearanceUpdateRequest> body =
                 new HttpEntity<>(inner, new HttpHeaders());
@@ -83,8 +82,7 @@ public class AppearanceController {
 
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "setAppearanceMove")
     @ResponsePayload
-    public SetAppearanceMoveResponse setAppearanceMove(@RequestPayload SetAppearanceMove search)
-            throws JsonProcessingException {
+    public SetAppearanceMoveResponse setAppearanceMove(@RequestPayload SetAppearanceMove search) {
         var inner =
                 search.getSetAppearanceMoveRequest() != null
                                 && search.getSetAppearanceMoveRequest()
@@ -93,7 +91,7 @@ public class AppearanceController {
                         ? search.getSetAppearanceMoveRequest().getSetAppearanceMoveRequest()
                         : new ca.bc.gov.open.wsdl.pcss.one.SetAppearanceMoveRequest();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "appearance/move");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "appearance/move");
 
         HttpEntity<ca.bc.gov.open.wsdl.pcss.one.SetAppearanceMoveRequest> body =
                 new HttpEntity<>(inner, new HttpHeaders());
@@ -129,7 +127,7 @@ public class AppearanceController {
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "setAppearanceStatus")
     @ResponsePayload
     public SetAppearanceStatusResponse setAppearanceStatus(
-            @RequestPayload SetAppearanceStatus search) throws JsonProcessingException {
+            @RequestPayload SetAppearanceStatus search) {
         var inner =
                 search.getSetAppearanceStatusRequest() != null
                                 && search.getSetAppearanceStatusRequest()
@@ -138,7 +136,7 @@ public class AppearanceController {
                         ? search.getSetAppearanceStatusRequest().getSetAppearanceStatusRequest()
                         : new ca.bc.gov.open.wsdl.pcss.one.SetAppearanceStatusRequest();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "appearance/status");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "appearance/status");
 
         HttpEntity<ca.bc.gov.open.wsdl.pcss.one.SetAppearanceStatusRequest> body =
                 new HttpEntity<>(inner, new HttpHeaders());
@@ -174,7 +172,7 @@ public class AppearanceController {
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "setAppearanceBail")
     @ResponsePayload
     public SetAppearanceBailResponse setAppearanceBail(
-            @RequestPayload SetAppearanceBail appearanceBail) throws JsonProcessingException {
+            @RequestPayload SetAppearanceBail appearanceBail) {
         var inner =
                 appearanceBail.getSetAppearanceBailRequest() != null
                         && appearanceBail.getSetAppearanceBailRequest()
@@ -183,7 +181,7 @@ public class AppearanceController {
                         ? appearanceBail.getSetAppearanceBailRequest().getSetAppearanceBailRequest()
                         : new ca.bc.gov.open.wsdl.pcss.one.SetAppearanceBailRequest();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "appearance/bail");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "appearance/bail");
 
         HttpEntity<ca.bc.gov.open.wsdl.pcss.one.SetAppearanceBailRequest> body =
                 new HttpEntity<>(inner, new HttpHeaders());

@@ -6,8 +6,7 @@ import ca.bc.gov.open.pcss.models.OrdsErrorLog;
 import ca.bc.gov.open.pcss.models.RequestSuccessLog;
 import ca.bc.gov.open.pcss.models.serializers.InstantSerializer;
 import ca.bc.gov.open.wsdl.pcss.secure.two.*;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -46,7 +45,7 @@ public class SecureEndpointController {
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "getFileSearchSecure")
     @ResponsePayload
     public GetFileSearchSecureResponse getFileSearchSecure(
-            @RequestPayload GetFileSearchSecure search) throws JsonProcessingException {
+            @RequestPayload GetFileSearchSecure search) {
 
         var inner =
                 search.getGetFileSearchSecureRequest() != null
@@ -56,7 +55,7 @@ public class SecureEndpointController {
                         : new ca.bc.gov.open.wsdl.pcss.secure.one.GetFileSearchRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "secure/file-search");
+                UriComponentsBuilder.fromUriString(host + "secure/file-search");
 
         HttpEntity<ca.bc.gov.open.wsdl.pcss.secure.one.GetFileSearchRequest> body =
                 new HttpEntity<>(inner, new HttpHeaders());
@@ -104,7 +103,7 @@ public class SecureEndpointController {
     @PayloadRoot(namespace = SoapConfig.SOAP_NAMESPACE, localPart = "getCodeValuesSecure")
     @ResponsePayload
     public GetCodeValuesSecureResponse getCodesValuesSecure(
-            @RequestPayload GetCodeValuesSecure search) throws JsonProcessingException {
+            @RequestPayload GetCodeValuesSecure search) {
         var inner =
                 search.getGetCodeValuesSecureRequest() != null
                                 && search.getGetCodeValuesSecureRequest()
@@ -122,7 +121,7 @@ public class SecureEndpointController {
                         : "secure/";
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + secureExt + "code-values")
+                UriComponentsBuilder.fromUriString(host + secureExt + "code-values")
                         .queryParam("requestAgencyId", inner.getRequestAgencyIdentifierId())
                         .queryParam("requestPartId", inner.getRequestPartId())
                         .queryParam("requestDtm", InstantSerializer.convert(inner.getRequestDtm()))
@@ -164,8 +163,7 @@ public class SecureEndpointController {
             localPart = "getCourtCalendarDetailByDaySecure")
     @ResponsePayload
     public GetCourtCalendarDetailByDaySecureResponse getCourtCalendarDetailByDaySecure(
-            @RequestPayload GetCourtCalendarDetailByDaySecure search)
-            throws JsonProcessingException {
+            @RequestPayload GetCourtCalendarDetailByDaySecure search) {
         var inner =
                 search.getGetCourtCalendarDetailByDaySecureRequest() != null
                                 && search.getGetCourtCalendarDetailByDaySecureRequest()
@@ -177,7 +175,7 @@ public class SecureEndpointController {
                                 .GetCourtCalendarDetailByDaySecureRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "secure/calendar-detail")
+                UriComponentsBuilder.fromUriString(host + "secure/calendar-detail")
                         .queryParam("requestAgencyId", inner.getRequestAgencyIdentifierId())
                         .queryParam("requestPartId", inner.getRequestPartId())
                         .queryParam("requestDtm", InstantSerializer.convert(inner.getRequestDtm()))
